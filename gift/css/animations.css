@@ -1,0 +1,28 @@
+/* EXTRA ANIMATIONS: deferred until the countdown reaches COUNTDOWN_TARGET (Dec 07).
+   Every rule below is scoped to body.animations-enabled, which js/core/animation-gate.js only adds
+   on/after that moment (and never when the visitor prefers reduced motion). No media queries are used. */
+
+/* confetti burst, then gentle fall */
+.animations-enabled .cf-fly{animation:cf-burst var(--dur,3.2s) cubic-bezier(.2,.7,.3,1) var(--delay,0s) both}
+@keyframes cf-burst{
+  0%{transform:translate(0,0) rotate(0) scale(.2);opacity:0}
+  25%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:1}
+  100%{transform:translate(calc(var(--dx) + var(--sway)),calc(var(--dy) + 110vh)) rotate(calc(var(--r) * 3));opacity:.9}}
+
+/* birthday takeover A -> B -> C */
+.animations-enabled .bday{transition:background-color .9s ease}
+.animations-enabled .bday-layer{transition:opacity .9s ease,visibility .9s}
+.animations-enabled .bday-glow{transition:transform 1s ease,opacity 1s ease}
+.animations-enabled .bunting,.animations-enabled .balloon{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.animations-enabled .bday.stage-c .balloon{animation:float 5s ease-in-out 1.3s infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+
+/* playful extras */
+.animations-enabled .vinyl.spinning{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.animations-enabled .jar.shaking{animation:shake .55s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+.animations-enabled .verse-card.reveal{animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.animations-enabled .ph-tile{transition:transform .2s ease}
+.animations-enabled .ph-tile:active{transform:rotate(1.5deg) scale(.97)}

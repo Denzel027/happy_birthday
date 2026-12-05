@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Verse Jar</title>
+  <meta name="description" content="A little birthday page: memories, songs and a verse jar.">
+  <link rel="icon" href="assets/images/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@600&family=Nunito:wght@400;700;800&display=swap"
+    rel="stylesheet">
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <link href="css/animations.css" rel="stylesheet">
+</head>
+
+<body data-page="verse" class="pb-5 pb-lg-0">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+  <header class="site-header d-none d-lg-block">
+    <nav class="container-xxl d-flex align-items-center justify-content-between py-3 px-lg-5" aria-label="Main">
+      <a class="brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+        <span class="skull-badge has-img"><img class="badge-img" src="assets/images/nav.png" alt="" width="52"
+            height="52"></span>
+        <span class="brand-name">for <span>Shyrill</span></span></a>
+      <ul class="nav gap-2">
+        <li><a class="nav-pill" href="index.html" data-nav="home">Home</a></li>
+        <li><a class="nav-pill" href="memories.html" data-nav="memories">Memories</a></li>
+        <li><a class="nav-pill" href="songs.html" data-nav="songs">Songs</a></li>
+        <li><a class="nav-pill" href="verse-jar.html" data-nav="verse">Verse Jar</a></li>
+      </ul>
+      <span class="cd-mini"><span data-cd-mini>-- to go</span></span>
+    </nav>
+  </header>
+  <nav class="bottom-nav d-lg-none fixed-bottom" aria-label="Main (mobile)">
+    <ul class="nav nav-fill">
+      <li class="nav-item"><a class="bn-link" href="index.html" data-nav="home"><svg class="ic" aria-hidden="true">
+            <use href="#i-home"></use>
+          </svg><span>Home</span></a></li>
+      <li class="nav-item"><a class="bn-link" href="memories.html" data-nav="memories"><svg class="ic"
+            aria-hidden="true">
+            <use href="#i-photo"></use>
+          </svg><span>Memories</span></a></li>
+      <li class="nav-item"><a class="bn-link" href="songs.html" data-nav="songs"><svg class="ic" aria-hidden="true">
+            <use href="#i-note"></use>
+          </svg><span>Songs</span></a></li>
+      <li class="nav-item"><a class="bn-link" href="verse-jar.html" data-nav="verse"><svg class="ic" aria-hidden="true">
+            <use href="#i-book"></use>
+          </svg><span>Verse Jar</span></a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="container py-4 py-lg-5">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3">
+      <div>
+        <h1 class="page-title">The Verse Jar</h1>
+        <p class="fw-bold text-mute mb-0"><svg class="ic text-pink" aria-hidden="true">
+          </svg> pull one little promise, any time you need it</p>
+      </div>
+      <div class="d-flex gap-2"><button type="button" class="btn btn-kuromi-outline btn-sm" data-bs-toggle="offcanvas"
+          data-bs-target="#savedPanel" aria-controls="savedPanel">Saved (<span id="savedCount">0</span>)</button><button
+          type="button" class="btn btn-kuromi-outline btn-sm" data-bs-toggle="modal" data-bs-target="#addVerseModal">Add
+          a verse</button></div>
+    </div>
+    <div class="row align-items-center g-4 g-lg-5 mt-1">
+      <div class="col-12 col-lg-5 text-center">
+        <div class="jar-stage"><svg id="jar" class="jar" viewBox="0 0 260 330" role="img"
+            aria-label="A glass jar full of folded verse slips">
+            <rect x="12" y="64" width="236" height="262" rx="76" fill="#fff" fill-opacity=".4" stroke="#fff"
+              stroke-width="5" />
+            <g id="jarSlips"></g>
+            <rect x="30" y="56" width="200" height="16" rx="8" fill="#fff" fill-opacity=".7" stroke="#fff"
+              stroke-width="3" />
+            <rect x="66" y="186" width="128" height="40" rx="18" fill="#170d24" /><text x="130" y="214"
+              text-anchor="middle" font-family="Caveat, cursive" font-size="28" font-weight="700" fill="#fff">verse
+              jar</text>
+          </svg></div>
+        <button type="button" class="btn btn-kuromi btn-lg mt-3" data-pull><svg class="ic text-pink" aria-hidden="true">
+            <use href="#i-spark"></use>
+          </svg> Pull a verse</button>
+        <p class="handwritten fs-3 text-mute mt-2 mb-1">tap the button or shake your phone</p>
+        <button type="button" class="btn btn-sm btn-kuromi-outline d-none" id="enableShake">Turn on shake to
+          pull</button>
+        <p class="pill d-inline-block mt-2" id="jarStats" aria-live="polite">12 verses in the jar</p>
+      </div>
+      <div class="col-12 col-lg-7">
+        <div class="verse-card" id="verseCard" aria-live="polite">
+          <span class="skull-badge verse-seal"><svg class="ic text-pink" aria-hidden="true">
+              <use href="#i-heart"></use>
+            </svg></span>
+          <p class="handwritten verse-empty mb-0" id="verseEmpty">Your verse will land here. Give the jar a pull.</p>
+          <div class="d-none" id="verseBody">
+            <blockquote class="verse-text mb-3" id="verseText"></blockquote>
+            <hr class="verse-rule">
+            <p class="verse-ref" id="verseRef"></p>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+          <button type="button" class="btn btn-kuromi" data-pull><svg class="ic text-pink" aria-hidden="true">
+              <use href="#i-refresh"></use>
+            </svg> Pull another</button>
+          <button type="button" class="btn btn-kuromi-outline" id="saveVerse" aria-pressed="false"><svg class="ic"
+              aria-hidden="true">
+              <use href="#i-heart"></use>
+            </svg> <span>Save</span></button>
+          <button type="button" class="btn btn-kuromi-outline" id="shareVerse"><svg class="ic" aria-hidden="true">
+              <use href="#i-share"></use>
+            </svg> Share</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="savedPanel" aria-labelledby="savedTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title fs-3" id="savedTitle">Saved verses</h2><button type="button" class="btn-close"
+        data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled d-grid gap-3" id="savedList"></ul>
+    </div>
+  </div>
+
+  <div class="modal fade" id="addVerseModal" tabindex="-1" aria-labelledby="avTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content needs-validation" novalidate id="addVerseForm">
+        <div class="modal-header">
+          <h2 class="modal-title fs-3" id="avTitle">Add a verse to the jar</h2><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label fw-bold" for="verseInput">Verse text</label><textarea class="form-control"
+            id="verseInput" rows="4" required maxlength="400"></textarea>
+          <div class="invalid-feedback">Type the verse.</div>
+          <label class="form-label fw-bold mt-3" for="refInput">Reference</label><input class="form-control"
+            id="refInput" required maxlength="40" placeholder="e.g. Psalm 23:1" autocomplete="off">
+          <div class="invalid-feedback">Add the reference.</div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-kuromi-outline"
+            data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-kuromi">Add to jar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cf-layer" id="pageConfetti" aria-hidden="true"></div>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data/mock-data.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/core/animation-gate.js"></script>
+  <script src="js/core/countdown.js"></script>
+  <script src="js/core/site.js"></script>
+  <script src="js/features/confetti.js"></script>
+  <script src="js/pages/verse-jar.js"></script>
+</body>
+
+</html>
