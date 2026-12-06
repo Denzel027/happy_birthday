@@ -57,12 +57,12 @@
       <div>
         <h1 class="page-title">The Verse Jar</h1>
         <p class="fw-bold text-mute mb-0"><svg class="ic text-pink" aria-hidden="true">
-          </svg> pull one little promise, any time you need it</p>
+          </svg> a verse or a note for any kind of day</p>
       </div>
       <div class="d-flex gap-2"><button type="button" class="btn btn-kuromi-outline btn-sm" data-bs-toggle="offcanvas"
           data-bs-target="#savedPanel" aria-controls="savedPanel">Saved (<span id="savedCount">0</span>)</button><button
           type="button" class="btn btn-kuromi-outline btn-sm" data-bs-toggle="modal" data-bs-target="#addVerseModal">Add
-          a verse</button></div>
+          your own</button></div>
     </div>
     <div class="row align-items-center g-4 g-lg-5 mt-1">
       <div class="col-12 col-lg-5 text-center">
@@ -77,13 +77,18 @@
               text-anchor="middle" font-family="Caveat, cursive" font-size="28" font-weight="700" fill="#fff">verse
               jar</text>
           </svg></div>
+        <div class="mood-chips" role="group" aria-label="What do you need today?">
+          <button type="button" class="chip is-on" data-mood="any" aria-pressed="true">Surprise me</button>
+          <button type="button" class="chip" data-mood="sad" aria-pressed="false">When I'm sad</button>
+          <button type="button" class="chip" data-mood="motivation" aria-pressed="false">Need motivation</button>
+        </div>
         <button type="button" class="btn btn-kuromi btn-lg mt-3" data-pull><svg class="ic text-pink" aria-hidden="true">
             <use href="#i-spark"></use>
-          </svg> Pull a verse</button>
+          </svg> Pull one</button>
         <p class="handwritten fs-3 text-mute mt-2 mb-1">tap the button or shake your phone</p>
         <button type="button" class="btn btn-sm btn-kuromi-outline d-none" id="enableShake">Turn on shake to
           pull</button>
-        <p class="pill d-inline-block mt-2" id="jarStats" aria-live="polite">12 verses in the jar</p>
+        <p class="pill d-inline-block mt-2" id="jarStats" aria-live="polite">in the jar</p>
       </div>
       <div class="col-12 col-lg-7">
         <div class="verse-card" id="verseCard" aria-live="polite">
@@ -127,16 +132,18 @@
     <div class="modal-dialog modal-dialog-centered">
       <form class="modal-content needs-validation" novalidate id="addVerseForm">
         <div class="modal-header">
-          <h2 class="modal-title fs-3" id="avTitle">Add a verse to the jar</h2><button type="button" class="btn-close"
+          <h2 class="modal-title fs-3" id="avTitle">Add to the jar</h2><button type="button" class="btn-close"
             data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <label class="form-label fw-bold" for="verseInput">Verse text</label><textarea class="form-control"
+          <label class="form-label fw-bold" for="verseInput">Verse or quote</label><textarea class="form-control"
             id="verseInput" rows="4" required maxlength="400"></textarea>
           <div class="invalid-feedback">Type the verse.</div>
           <label class="form-label fw-bold mt-3" for="refInput">Reference</label><input class="form-control"
             id="refInput" required maxlength="40" placeholder="e.g. Psalm 23:1" autocomplete="off">
           <div class="invalid-feedback">Add the reference.</div>
+          <label class="form-label fw-bold mt-3" for="moodInput">Good for</label>
+          <select class="form-select" id="moodInput"><option value="any">Any day</option><option value="sad">When I'm sad</option><option value="motivation">Need motivation</option></select>
         </div>
         <div class="modal-footer"><button type="button" class="btn btn-kuromi-outline"
             data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-kuromi">Add to jar</button>

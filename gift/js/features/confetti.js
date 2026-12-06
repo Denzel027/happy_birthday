@@ -1,4 +1,3 @@
-/* Confetti pieces. `decorate` = static scatter (no motion). `burst` = animated (only styled when .animations-enabled). */
 window.Confetti = (() => {
   const COLORS = ["#ff5fa8", "#8c5cf5", "#ccb5f5", "#170d24", "#ffcc59", "#ffd1e8"];
   const r = (a, b) => a + Math.random() * (b - a);

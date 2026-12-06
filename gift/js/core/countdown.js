@@ -1,4 +1,3 @@
-/* Drives every [data-cd] block and [data-cd-mini]. Stops permanently at the target. */
 (() => {
   const pad = (n) => String(n).padStart(2, "0");
   let timer = null;

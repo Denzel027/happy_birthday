@@ -1,4 +1,3 @@
-/* Shared UI: icon sprite, nav state, personalize modal, toasts, name binding, asset overlay. */
 (() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const ic = (n, cls = "") => `<svg class="ic ${cls}" aria-hidden="true" focusable="false"><use href="#i-${n}"></use></svg>`;
@@ -23,11 +22,9 @@
   </defs></svg>`;
   document.body.insertAdjacentHTML("afterbegin", sprite);
 
-  // toasts
   document.body.insertAdjacentHTML("beforeend", `<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:2000"><div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex"><div class="toast-body" id="appToastBody"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>`);
   UI.toast = (msg) => { document.getElementById("appToastBody").textContent = msg; bootstrap.Toast.getOrCreateInstance(document.getElementById("appToast"), { delay: 3000 }).show(); };
 
-  // personalize modal
   document.body.insertAdjacentHTML("beforeend", `<div class="modal fade" id="personalizeModal" tabindex="-1" aria-labelledby="persTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><form class="modal-content needs-validation" novalidate id="personalizeForm"><div class="modal-header"><h2 class="modal-title fs-3" id="persTitle">Personalize</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><label class="form-label fw-bold" for="persName">Her name</label><input class="form-control" id="persName" required maxlength="24" autocomplete="off"><div class="invalid-feedback">Enter her name (1–24 characters).</div></div><div class="modal-footer"><button type="button" class="btn btn-kuromi-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-kuromi">Save name</button></div></form></div></div>`);
   const bindName = (name) => document.querySelectorAll("[data-her-name]").forEach((el) => (el.textContent = name));
   Api.getProfile().then((p) => { bindName(p.name); document.getElementById("persName").value = p.name === APP_CONFIG.HER_NAME ? "" : p.name; });
@@ -38,11 +35,11 @@
   });
   document.querySelectorAll("[data-open-personalize]").forEach((b) => b.addEventListener("click", () => bootstrap.Modal.getOrCreateInstance(document.getElementById("personalizeModal")).show()));
 
-  // nav state
   const page = document.body.dataset.page;
   document.querySelectorAll("[data-nav]").forEach((a) => { const on = a.dataset.nav === page; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); });
 
-  // ?assets=1 -> label every image that must be replaced
+  if (page !== "home") document.addEventListener("countdown:finished", () => { location.href = "index.html"; });
+
   if (new URLSearchParams(location.search).has("assets")) {
     document.querySelectorAll("img[data-asset]").forEach((img) => {
       const host = img.parentElement; host.style.position ||= "relative";

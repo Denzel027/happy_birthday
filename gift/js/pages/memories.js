@@ -20,7 +20,6 @@
   }
   async function load() { photos = await Api.getPhotos(); render(); }
 
-  // lightbox
   let cur = 0; const lbEl = $("#lightbox"), lb = bootstrap.Modal.getOrCreateInstance(lbEl);
   function show(i) { cur = (i + photos.length) % photos.length; const p = photos[cur]; $("#lbImg").src = p.src; $("#lbImg").alt = p.alt || p.caption; $("#lbCap").textContent = p.caption; $("#lbCount").textContent = `${cur + 1} / ${photos.length}`; }
   const open = (i) => { show(i); lb.show(); };
@@ -32,7 +31,6 @@
   $("#lbPrev").addEventListener("click", () => show(cur - 1)); $("#lbNext").addEventListener("click", () => show(cur + 1));
   lbEl.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
 
-  // add photo
   const form = $("#addPhotoForm"), err = $("#addPhotoError");
   function shrink(file) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const k = Math.min(1, 1100 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", 0.8)); }; im.src = fr.result; }; fr.readAsDataURL(file); }); }
   form.addEventListener("submit", async (e) => {

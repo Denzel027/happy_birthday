@@ -18,6 +18,7 @@
 </head>
 
 <body data-page="home" class="pb-5 pb-lg-0">
+  
   <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
   <header class="site-header d-none d-lg-block">
     <nav class="container-xxl d-flex align-items-center justify-content-between py-3 px-lg-5" aria-label="Main">
@@ -51,6 +52,12 @@
     </ul>
   </nav>
 
+  <section class="container text-center pb-4 d-none" data-show-when-done aria-label="A note for you">
+      <button type="button" class="note-btn" data-bs-toggle="modal" data-bs-target="#noteModal" aria-haspopup="dialog">
+        <span class="note-title">a note for you</span>
+        <span class="note-sub"><svg class="ic text-pink" aria-hidden="true"><use href="#i-heart"></use></svg> tap to open</span>
+      </button>
+    </section>
   <main id="main" class="home position-relative">
     <div class="cf-layer cf-static" id="heroConfetti" aria-hidden="true"></div>
     <section class="container position-relative py-4 py-lg-5">
@@ -67,7 +74,7 @@
             <div class="row g-3 cd-grid cd-grid-lg text-center" role="timer" aria-label="Countdown to her birthday">
               <div class="col-3">
                 <div class="cd-unit"><span class="cd-num" data-cd-unit="days">00</span><span
-                    class="cd-label">Days</span></div>
+                    class="cd-label">Day/s</span></div>
               </div>
               <div class="col-3">
                 <div class="cd-unit"><span class="cd-num" data-cd-unit="hours">00</span><span
@@ -144,92 +151,39 @@
       </div>
     </section>
   </main>
-  <div class="modal fade" id="birthdayModal" tabindex="-1" aria-labelledby="bdayTitle" aria-hidden="true">
+  <div class="modal fade" id="birthdayModal" tabindex="-1" aria-label="Birthday celebration" aria-hidden="true">
     <div class="modal-dialog modal-fullscreen">
       <div class="modal-content bday stage-a" id="bday">
-        <button type="button" class="btn-close bday-close" data-bs-dismiss="modal"
-          aria-label="Close celebration"></button>
+        <button type="button" class="btn-close bday-close" data-bs-dismiss="modal" aria-label="Skip animation"></button>
         <div class="bday-glow" aria-hidden="true"></div>
         <div class="bday-layer l-a text-center">
           <p class="its-time">The wait is over…</p>
           <div class="row g-2 cd-grid cd-grid-lg text-center bday-zeros" aria-hidden="true">
-            <div class="col-3">
-              <div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Days</span></div>
-            </div>
-            <div class="col-3">
-              <div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Hrs</span></div>
-            </div>
-            <div class="col-3">
-              <div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Min</span></div>
-            </div>
-            <div class="col-3">
-              <div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Sec</span></div>
-            </div>
+            <div class="col-3"><div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Days</span></div></div>
+            <div class="col-3"><div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Hrs</span></div></div>
+            <div class="col-3"><div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Min</span></div></div>
+            <div class="col-3"><div class="cd-unit"><span class="cd-num">00</span><span class="cd-label">Sec</span></div></div>
           </div>
           <p class="cd-cap">Dec 07 · it’s here</p>
         </div>
-        <div class="bday-layer l-b text-center" aria-hidden="true">
+        <div class="bday-layer l-b text-center">
           <p class="hb-big">Happy Birthday,</p>
+          <p class="hb-name">Jasmine Shyrill</p>
         </div>
-        <svg class="bunting" width="100%" height="64" aria-hidden="true">
-          <defs>
-            <pattern id="flags" width="320" height="64" patternUnits="userSpaceOnUse">
-              <polygon points="4,6 44,6 24,52" fill="#ff5fa8" />
-              <polygon points="84,6 124,6 104,52" fill="#8c5cf5" />
-              <polygon points="164,6 204,6 184,52" fill="#170d24" />
-              <polygon points="244,6 284,6 264,52" fill="#ccb5f5" />
-            </pattern>
-          </defs>
-          <line x1="0" y1="6" x2="100%" y2="6" stroke="#2b1642" stroke-width="2.5" />
-          <rect y="0" width="100%" height="64" fill="url(#flags)" />
-        </svg>
-        <div class="bday-layer l-c">
-          <div class="container py-5 mt-4">
-            <div class="row align-items-center g-4 g-lg-5">
-              <div class="col-12 col-lg-7 text-center text-lg-start order-2 order-lg-1">
-                <h2 id="bdayTitle" class="hero-title">Happy Birthday,<span class="d-block hero-name" data-her-name>[Her
-                    Name]</span></h2>
-                <p class="fw-bold text-mute mt-3 mb-4">Today is all about you. Pull a verse, play our songs, and flip
-                  through every memory.</p>
-                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
-                  <a class="btn btn-kuromi" href="verse-jar.html"><svg class="ic text-pink" aria-hidden="true">
-                      <use href="#i-book"></use>
-                    </svg> Pull today’s verse</a>
-                  <a class="btn btn-kuromi-outline" href="memories.html"><svg class="ic" aria-hidden="true">
-                      <use href="#i-photo"></use>
-                    </svg> Memories</a>
-                </div>
-                <button type="button" class="btn btn-sm pill mt-3 border-0" data-replay-party><svg class="ic text-pink"
-                    aria-hidden="true">
-                    <use href="#i-refresh"></use>
-                  </svg> Replay the party</button>
-              </div>
-              <div class="col-8 col-sm-6 col-lg-5 mx-auto order-1 order-lg-2">
-                <div class="hero-card party-card">
-                  <img
-                    src="assets/images/party-hat-kuromi.png" alt="Replace: party-hat photo or illustration" width="300"
-                    height="360" data-asset="party-hat-kuromi.png"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <svg class="balloon bl-1" width="70" height="170" viewBox="0 0 80 200" aria-hidden="true">
-          <ellipse cx="40" cy="46" rx="38" ry="46" fill="#ff5fa8" stroke="#2b1642" stroke-opacity=".25" />
-          <ellipse cx="24" cy="30" rx="7" ry="11" fill="#fff" fill-opacity=".55" />
-          <path d="M40 92l7 12H33z" fill="#ff5fa8" />
-          <path d="M40 104Q28 130 45 155T40 200" fill="none" stroke="#2b1642" stroke-width="2" />
-        </svg><svg class="balloon bl-2" width="70" height="170" viewBox="0 0 80 200" aria-hidden="true">
-          <ellipse cx="40" cy="46" rx="38" ry="46" fill="#8c5cf5" stroke="#2b1642" stroke-opacity=".25" />
-          <ellipse cx="24" cy="30" rx="7" ry="11" fill="#fff" fill-opacity=".55" />
-          <path d="M40 92l7 12H33z" fill="#8c5cf5" />
-          <path d="M40 104Q28 130 45 155T40 200" fill="none" stroke="#2b1642" stroke-width="2" />
-        </svg><svg class="balloon bl-3" width="70" height="170" viewBox="0 0 80 200" aria-hidden="true">
-          <ellipse cx="40" cy="46" rx="38" ry="46" fill="#170d24" stroke="#2b1642" stroke-opacity=".25" />
-          <ellipse cx="24" cy="30" rx="7" ry="11" fill="#fff" fill-opacity=".55" />
-          <path d="M40 92l7 12H33z" fill="#170d24" />
-          <path d="M40 104Q28 130 45 155T40 200" fill="none" stroke="#2b1642" stroke-width="2" />
-        </svg>
         <div class="cf-layer" id="bdayConfetti" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="noteModal" tabindex="-1" aria-labelledby="noteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content note-paper">
+        <button type="button" class="btn-close note-close" data-bs-dismiss="modal" aria-label="Close note"></button>
+        <div class="modal-body">
+          <h2 class="note-heading" id="noteTitle"></h2>
+          <div id="noteBody"></div>
+          <p class="note-sign" id="noteSign"></p>
+        </div>
       </div>
     </div>
   </div>
